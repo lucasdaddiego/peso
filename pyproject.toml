@@ -15,6 +15,9 @@ Repository = "https://github.com/lucasdaddiego/peso"
 # This is an application, not a distributable package — don't try to build it.
 [tool.uv]
 package = false
+# Supply-chain age gate: resolve only releases at least 7 days old (hijacked releases surface
+# within days). A security fix younger than that needs `exclude-newer-package = { <pkg> = false }`.
+exclude-newer = "7 days"
 
 # Dev-only tooling (tests, lint, types). Installed by `uv sync`; not part of the app runtime.
 [dependency-groups]
